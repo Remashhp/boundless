@@ -5,6 +5,6 @@
 Boundless turns complex movement into clear, actionable practice with guided progressions, safety guidance, training videos, and visible progress.
 
 <p align="center">
-  <img src="docs/assets/landing-page.jpg" alt="Boundless landing page design from Google Stitch" width="640" />
+  <img src="docs/assets/landing-page.png" alt="Boundless landing page design from Google Stitch" width="760" />
 </p>
 
