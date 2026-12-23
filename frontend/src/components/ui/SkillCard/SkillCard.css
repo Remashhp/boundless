@@ -1,0 +1,147 @@
+.skill-card {
+  --skill-accent: #4ade80;
+  --skill-accent-surface: #0e331d;
+
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  flex-direction: column;
+  border: 1px solid color-mix(in srgb, var(--skill-accent) 50%, transparent);
+  border-radius: 12px;
+  background: #1c1b1b;
+  color: #ffffff;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.skill-card:hover {
+  border-color: var(--skill-accent);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24);
+}
+
+.skill-card--intermediate {
+  --skill-accent: #fb923c;
+  --skill-accent-surface: #3b1e08;
+}
+
+.skill-card__image {
+  display: block;
+  width: 100%;
+  height: 248px;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+.skill-card:hover .skill-card__image {
+  transform: scale(1.035);
+}
+
+.skill-card__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px 28px 20px;
+}
+
+.skill-card__meta,
+.skill-card__title-row,
+.skill-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.skill-card__meta {
+  margin-bottom: 8px;
+  color: #adabaa;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.skill-card__level {
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: var(--skill-accent);
+  background: var(--skill-accent-surface);
+}
+
+.skill-card__title-row {
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.skill-card h3 {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+.skill-card__steps,
+.skill-card__access {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+  color: var(--skill-accent);
+  font-family: "Fira Code", monospace;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.skill-card p {
+  margin: 0;
+  color: #adabaa;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.skill-card__footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #303031;
+}
+
+.skill-card__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  color: var(--skill-accent);
+  background: transparent;
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  cursor: pointer;
+  transition: transform 160ms ease, text-decoration-color 160ms ease;
+}
+
+.skill-card__action:hover {
+  transform: translateX(4px);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.skill-card__action:focus-visible {
+  outline: 2px solid #d4ff3f;
+  outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+  .skill-card__image {
+    height: 220px;
+  }
+
+  .skill-card__content {
+    padding: 20px;
+  }
+}

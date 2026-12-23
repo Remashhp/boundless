@@ -1,0 +1,146 @@
+.join-today {
+  padding: 80px 32px;
+  color: #ffffff;
+  background: #1c1b1b;
+  border-bottom: 1px solid #303031;
+}
+
+.join-today__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+.join-today__header span {
+  color: #d4ff3f;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.6px;
+}
+
+.join-today__header h2 {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -1.4px;
+}
+
+.join-today__toggle {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 4px;
+  border: 1px solid #303031;
+  border-radius: 999px;
+  background: #141414;
+}
+
+.toggle-button-monthly,
+.toggle-button-annual {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  min-height: 40px;
+  padding: 8px 24px;
+
+  color: #adabaa;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+
+  cursor: pointer;
+  transition:
+    color 120ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.toggle-button-monthly:hover,
+.toggle-button-annual:hover {
+  color: #ffffff;
+}
+
+/* الزر المختار */
+.toggle-button-monthly.active,
+.toggle-button-annual.active {
+  color: #141414;
+  background: #ffffff;
+}
+
+/* لا نريد لون hover الأبيض عندما يكون الزر فعالًا */
+.toggle-button-monthly.active:hover,
+.toggle-button-annual.active:hover {
+  color: #141414;
+}
+
+/* SAVE 30 SAR */
+.join-today__toggle-button-discount {
+  color: #d4ff3f;
+  font-family: "Fira Code", monospace;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .toggle-button-monthly,
+  .toggle-button-annual {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+
+  .join-today__toggle-button-discount {
+    font-size: 11px;
+  }
+}
+
+
+
+.join-today__plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  width: min(100%, 1120px);
+  margin: 0 auto;
+}
+
+.join-today__plan {
+  display: flex;
+  min-width: 0;
+}
+
+.join-today__plan > * {
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .join-today {
+    padding: 56px 16px;
+  }
+
+  .join-today__header {
+    margin-bottom: 32px;
+  }
+
+  .join-today__plans {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

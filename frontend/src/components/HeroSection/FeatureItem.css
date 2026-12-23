@@ -1,0 +1,55 @@
+.feature-item {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 4px;
+
+  min-width: 0;
+  color: #ffffff;
+  font-family: "Instrument Sans", sans-serif;
+}
+
+.feature-item::before {
+  grid-row: 1 / span 2;
+  color: var(--feature-accent, #d4ff3f);
+  font-family: "Fira Code", monospace;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  content: var(--feature-number, "01");
+}
+
+.feature-item h3 {
+  grid-column: 2;
+  margin: 0;
+
+  color: #ffffff;
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+  text-transform: uppercase;
+}
+
+.feature-item b {
+  grid-column: 2;
+
+  margin: 0;
+  color: #adabaa;
+
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.feature-item img {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .feature-item {
+    grid-template-columns: 16px 1fr;
+    column-gap: 12px;
+  }
+}

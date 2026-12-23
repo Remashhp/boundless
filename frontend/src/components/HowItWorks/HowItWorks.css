@@ -1,0 +1,123 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Instrument+Sans:wght@400;500;600&family=Manrope:wght@700;800&display=swap");
+
+.how-it-works {
+  padding: 64px 32px;
+  color: #ffffff;
+  background: #1e1e1e;
+}
+
+.how-it-works__intro {
+  max-width: 600px;
+  margin-bottom: 24px;
+}
+
+.how-it-works__intro h3 {
+  margin: 0 0 16px;
+  color: #38bdf8;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+
+.how-it-works__intro h1 {
+  max-width: 540px;
+  margin: 0 0 16px;
+  color: #ffffff;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(32px, 3.4vw, 40px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -1.2px;
+  text-transform: uppercase;
+}
+
+.how-it-works__intro p {
+  max-width: 590px;
+  margin: 0;
+  color: #adabaa;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 26px;
+}
+
+/* بطاقات المراحل */
+.features-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  max-width: none;
+  gap: 32px;
+}
+
+.features-container .feature-item {
+  display: block;
+  min-height: 120px;
+  padding: 16px;
+  border: 1px solid #6a8121;
+  border-radius: 10px;
+  background: #242424;
+  box-sizing: border-box;
+}
+
+.features-container .feature-item::before {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--feature-accent, #d4ff3f);
+  font-family: "Fira Code", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  content: var(--feature-number, "01");
+}
+
+.features-container .feature-item h3 {
+  margin: 0 0 4px;
+  color: #ffffff;
+  font-family: "Manrope", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  text-transform: none;
+}
+
+.features-container .feature-item b {
+  display: block;
+  color: #adabaa;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+/* ألوان البطاقات والأرقام مثل Stitch */
+.features-container .feature-item:nth-child(1) {
+  --feature-number: "01";
+  --feature-accent: #d4ff3f;
+  border-color: #6a8121;
+}
+
+.features-container .feature-item:nth-child(2) {
+  --feature-number: "02";
+  --feature-accent: #38bdf8;
+  border-color: #1c6687;
+}
+
+.features-container .feature-item:nth-child(3) {
+  --feature-number: "03";
+  --feature-accent: #a78bfa;
+  border-color: #5b4785;
+}
+
+@media (max-width: 767px) {
+  .how-it-works {
+    padding: 48px 16px;
+  }
+
+  .features-container {
+    grid-template-columns: 1fr;
+  }
+}

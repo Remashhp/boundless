@@ -1,0 +1,111 @@
+.philosophy-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(360px, 0.9fr);
+  align-items: center;
+  gap: 64px;
+  padding: 80px 40px;
+  border-bottom: 1px solid #303031;
+  background: #141414;
+}
+
+.philosophy-section__eyebrow {
+  display: block;
+  margin-bottom: 24px;
+  color: #d4ff3f;
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.4px;
+}
+
+.philosophy-section h2 {
+  max-width: 850px;
+  margin: 0 0 24px;
+  color: #ffffff;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(38px, 4vw, 54px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+}
+
+.philosophy-section__content > p {
+  max-width: 900px;
+  margin: 0;
+  color: #adabaa;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 20px;
+  line-height: 1.55;
+}
+
+.philosophy-section__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 310px;
+  padding: 40px;
+  border: 1px solid rgba(212, 255, 63, 0.45);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 100% 50%, rgba(212, 255, 63, 0.15), transparent 55%),
+    #1c1b1b;
+  box-sizing: border-box;
+}
+
+.philosophy-section__card-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: #d4ff3f;
+}
+
+.philosophy-section__card h3 {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Manrope", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+}
+
+.philosophy-section__card > p {
+  max-width: 470px;
+  margin: 0 0 32px;
+  color: #adabaa;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.philosophy-section__card > button {
+  min-width: 176px;
+  margin-top: auto;
+}
+
+@media (max-width: 900px) {
+  .philosophy-section {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .philosophy-section {
+    padding: 56px 16px;
+  }
+
+  .philosophy-section h2 {
+    font-size: 36px;
+  }
+
+  .philosophy-section__content > p {
+    font-size: 17px;
+  }
+
+  .philosophy-section__card {
+    min-height: auto;
+    padding: 28px 20px;
+  }
+}

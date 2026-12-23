@@ -1,0 +1,236 @@
+.plan-card {
+  --plan-color: #4ade80;
+  --plan-dark-color: #0e331d;
+  --plan-button-text: #4ade80;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 575px;
+  padding: 40px;
+
+  color: #ffffff;
+  background: #141414;
+  border: 1px solid color-mix(in srgb, var(--plan-color) 55%, transparent);
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+/* basic plan */
+.plan-card--basic {
+  --plan-color: #4ade80;
+  --plan-dark-color: #0e331d;
+  --plan-button-text: #4ade80;
+}
+
+/* Plus plan */
+.plan-card--plus {
+  --plan-color: #a78bfa;
+  --plan-dark-color: #261b47;
+  --plan-button-text: #141414;
+
+  background:
+    radial-gradient(
+      circle at 100% 48%,
+      rgba(212, 255, 63, 0.16),
+      transparent 48%
+    ),
+    linear-gradient(135deg, #211833 0%, #141414 68%);
+  border-width: 2px;
+}
+
+/* يظهر فقط في Plus عندما تمررين icon */
+.plan-card__brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+
+  color: #d4ff3f;
+  background: #2b1f4c;
+  border: 1px solid rgba(167, 139, 250, 0.6);
+  border-radius: 14px;
+}
+
+/* الصورة لها حجم مستقل؛ بدون ذلك تظهر بحجمها الأصلي خارج الصندوق. */
+.plan-card__brand img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* في خطة Plus فقط: الأيقونة الصغيرة بجانب اسم الخطة. */
+.plan-card--plus {
+  position: relative;
+}
+
+.plan-card--plus .plan-card__brand {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+}
+
+.plan-card--plus .plan-card__label {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  margin: 0 0 24px 64px;
+}
+
+.plan-card__label {
+  margin: 0 0 24px;
+  color: var(--plan-color);
+
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.plan-card__description {
+  max-width: 490px;
+  margin: 0 0 28px;
+
+  color: #ffffff;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(28px, 2.5vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+.plan-card__price {
+  margin: 0 0 28px;
+  color: var(--plan-color);
+
+  font-family: "Manrope", sans-serif;
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.plan-card__price span {
+  margin-left: 8px;
+  color: #adabaa;
+
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.plan-card__price::after {
+  margin-left: 8px;
+  color: #adabaa;
+
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.plan-features {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  margin-bottom: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #303031;
+}
+
+.plan-features p {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  margin: 0;
+  color: #d6d4d3;
+
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.plan-features p::before {
+  flex: 0 0 auto;
+  color: var(--plan-color);
+
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 20px;
+  content: "✓";
+}
+
+/* الزر يبقى آخر الكارد حتى لو المميزات اختلف عددها */
+.plan-card > button {
+  width: 100%;
+  min-height: 56px;
+  margin-top: auto;
+
+  border-color: var(--plan-color);
+  border-radius: 6px;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+/* زر Free */
+.plan-card--free > button {
+  color: #4ade80;
+  background: #0e331d;
+}
+
+.plan-card--free > button:hover {
+  color: #141414;
+  background: #4ade80;
+}
+
+/* زر Plus */
+.plan-card--plus > button {
+  color: #141414;
+  background: #a78bfa;
+  border-color: #a78bfa;
+}
+
+.plan-card--plus > button:hover {
+  background: #c4b5fd;
+  border-color: #c4b5fd;
+}
+
+@media (max-width: 767px) {
+  .plan-card {
+    min-height: auto;
+    padding: 28px 20px;
+  }
+
+  .plan-card__description {
+    font-size: 28px;
+  }
+
+  .plan-card--plus .plan-card__brand {
+    top: 28px;
+    left: 20px;
+  }
+
+  .plan-card--plus .plan-card__label {
+    margin-left: 64px;
+  }
+
+  .plan-card__price {
+    font-size: 46px;
+  }
+}

@@ -1,0 +1,81 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap");
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+
+  min-height: 80px;
+  padding: 0 32px;
+  box-sizing: border-box;
+
+  background: #141414;
+  border-bottom: 1px solid #303031;
+  font-family: "Manrope", sans-serif;
+}
+
+.navbar .logo {
+  width: 140px;
+  height: auto;
+  object-fit: contain;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.navbar a {
+  color: #adabaa;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 120ms ease;
+}
+
+.navbar a:hover {
+  color: #d4ff3f;
+}
+
+.navbar > button {
+  justify-self: end;
+
+  padding: 10px 24px;
+  color: #141414;
+  background: #d4ff3f;
+  border: 0;
+  border-radius: 6px;
+
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.navbar button:hover {
+  background: #dbff68;
+}
+
+@media (max-width: 767px) {
+  .navbar {
+    grid-template-columns: 1fr auto;
+    padding: 0 16px;
+  }
+
+  .navbar-links {
+    display: none;
+  }
+}

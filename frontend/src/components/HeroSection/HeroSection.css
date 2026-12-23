@@ -1,0 +1,186 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Instrument+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap");
+@import "./FeatureItem.css";
+
+.hero-section-container {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "title title title"
+    "description description description"
+    "actions actions actions"
+    "divider divider divider"
+    "feature-one feature-two feature-three";
+  grid-template-rows: auto auto auto 1px auto;
+  column-gap: 24px;
+  min-height: 735px;
+  padding: 144px 32px 32px;
+  color: #ffffff;
+  background: #141414;
+  border-bottom: 1px solid #303031;
+  box-sizing: border-box;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-section-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #141414 0%, rgba(20, 20, 20, 0.9) 52%, rgba(20, 20, 20, 0.3) 100%);
+}
+
+/* خط واحد يفصل مجموعة الأزرار عن أقسام المزايا. */
+.hero-section-container::after {
+  content: "";
+  grid-area: divider;
+  align-self: center;
+  width: 100%;
+  height: 1px;
+  background: #303031;
+}
+
+.hero-title,
+.hero-section-container > p,
+.hero-buttons,
+.hero-section-container > .feature-item {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title {
+  grid-area: title;
+  max-width: 760px;
+  margin: 0 0 24px;
+  color: #ffffff;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -1.5px;
+  text-transform: uppercase;
+  animation: hero-reveal 520ms ease-out both;
+}
+
+.hero-section-container > p {
+  grid-area: description;
+  max-width: 700px;
+  margin: 0 0 32px;
+  color: #adabaa;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+  animation: hero-reveal 520ms 100ms ease-out both;
+}
+
+.hero-buttons {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 76px;
+  animation: hero-reveal 520ms 180ms ease-out both;
+}
+
+/* عناصر المزايا هي آخر ثلاثة عناصر في JSX، فلا نحتاج لتغييره. */
+.hero-section-container > .feature-item:nth-last-child(3) {
+  grid-area: feature-one;
+  --feature-number: "01";
+  --feature-accent: #d4ff3f;
+}
+
+.hero-section-container > .feature-item:nth-last-child(2) {
+  grid-area: feature-two;
+  --feature-number: "02";
+  --feature-accent: #ff6b4a;
+}
+
+.hero-section-container > .feature-item:last-child {
+  grid-area: feature-three;
+  --feature-number: "03";
+  --feature-accent: #38bdf8;
+}
+
+.hero-section-container > .feature-item {
+  align-self: start;
+  min-width: 0;
+  padding-top: 28px;
+  animation: hero-reveal 520ms 280ms ease-out both;
+}
+
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title,
+  .hero-section-container > p,
+  .hero-buttons,
+  .hero-section-container > .feature-item {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-section-container {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "title"
+      "description"
+      "actions"
+      "divider"
+      "feature-one"
+      "feature-two"
+      "feature-three";
+    grid-template-rows: auto auto auto 1px auto auto auto;
+    min-height: auto;
+    padding: 88px 16px 32px;
+  }
+
+  .hero-section-container::before {
+    background: rgba(20, 20, 20, 0.78);
+  }
+
+  .hero-title {
+    margin-bottom: 16px;
+    font-size: 40px;
+    line-height: 1.08;
+    letter-spacing: -0.75px;
+  }
+
+  .hero-section-container > p {
+    margin-bottom: 24px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .hero-buttons {
+    margin-bottom: 48px;
+  }
+
+  .hero-section-container > .feature-item {
+    padding-top: 20px;
+    padding-bottom: 4px;
+  }
+}
